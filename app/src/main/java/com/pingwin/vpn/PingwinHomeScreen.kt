@@ -231,7 +231,7 @@ fun PingwinHomeScreen(
             )
 
             Text(
-                text = "pingwin",
+                text = "BERRIMOR",
                 color =
                     Color(0xFF10285A),
                 fontSize = 29.sp,
