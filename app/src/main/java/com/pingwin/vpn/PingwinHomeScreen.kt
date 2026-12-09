@@ -504,113 +504,74 @@ fun PingwinHomeScreen(
                         Modifier.height(18.dp)
                 )
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
                 Text(
                     text =
                         when (vpnState) {
                             VpnConnectionState.DISCONNECTED ->
-                                stringResource(
-                                    R.string.home_status_disconnected
-                                )
-
+                                stringResource(R.string.home_status_disconnected)
                             VpnConnectionState.CONNECTING ->
-                                stringResource(
-                                    R.string.home_status_connecting
-                                )
-
+                                stringResource(R.string.home_status_connecting)
                             VpnConnectionState.CONNECTED ->
-                                stringResource(
-                                    R.string.home_status_connected
-                                )
-
+                                stringResource(R.string.home_status_connected)
                             VpnConnectionState.ERROR ->
-                                stringResource(
-                                    R.string.home_status_error
-                                )
+                                stringResource(R.string.home_status_error)
                         },
-                    color =
-                        Color(0xFF15171C),
+                    color = Color(0xFF15171C),
                     fontSize = 18.sp,
-                    fontWeight =
-                        FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold
                 )
+            }
+        }
 
-                Spacer(
-                    modifier = Modifier.width(12.dp)
-                )
+        Spacer(modifier = Modifier.height(18.dp))
 
-                Row(
-                    verticalAlignment =
-                        Alignment.CenterVertically
-                ) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            color = Color.White,
+            shadowElevation = 3.dp
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 18.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "ϟ",
-                        fontSize = 21.sp,
-                        color =
-                            if (connected) {
-                                Color(0xFF2BAE57)
-                            } else {
-                                Color(0xFF8B94A5)
-                            }
+                        text = stringResource(R.string.home_ping_title),
+                        color = Color(0xFF202633),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold
                     )
-
-                    Spacer(
-                        modifier =
-                            Modifier.width(7.dp)
-                    )
-
+                    Spacer(modifier = Modifier.height(3.dp))
                     Text(
-                        text =
-                            if (connected) {
-                                pingMs
-                                    ?.let {
-                                        "$it ms"
-                                    }
-                                    ?: "— ms"
-                            } else {
-                                "— ms"
-                            },
-                        fontSize = 17.sp,
-                        color =
-                            if (connected) {
-                                Color(0xFF17191F)
-                            } else {
-                                Color(0xFF8B94A5)
-                            },
-                        fontWeight =
-                            FontWeight.SemiBold
-                    )
-
-                    Spacer(
-                        modifier =
-                            Modifier.width(8.dp)
-                    )
-
-                    Text(
-                        text = "↻",
-                        fontSize = 19.sp,
-                        color =
-                            if (connected) {
-                                Color(0xFF657084)
-                            } else {
-                                Color(0xFFB0B6C1)
-                            },
-                        modifier =
-                            Modifier
-                                .clickable(
-                                    enabled = connected
-                                ) {
-                                    onRefreshPing()
-                                }
-                                .padding(
-                                    horizontal = 4.dp,
-                                    vertical = 2.dp
-                                )
+                        text = if (!connected) {
+                            stringResource(R.string.home_ping_connect_hint)
+                        } else if (pingMs == null) {
+                            stringResource(R.string.home_ping_checking)
+                        } else {
+                            stringResource(R.string.home_ping_ready)
+                        },
+                        color = Color(0xFF7A8495),
+                        fontSize = 12.sp
                     )
                 }
-                }
+                Text(
+                    text = if (connected) pingMs?.let { "$it ms" } ?: "— ms" else "— ms",
+                    color = if (connected && pingMs != null) Color(0xFF202633) else Color(0xFF9AA3B2),
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = "↻",
+                    fontSize = 22.sp,
+                    color = if (connected) Color(0xFF4C8DFF) else Color(0xFFB8BFCA),
+                    modifier = Modifier
+                        .clickable(enabled = connected) { onRefreshPing() }
+                        .padding(4.dp)
+                )
             }
         }
 
