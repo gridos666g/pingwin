@@ -11,6 +11,8 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.work.Configuration
+import androidx.work.WorkManager
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
 import androidx.compose.runtime.LaunchedEffect
@@ -97,6 +99,11 @@ class MainActivity : ComponentActivity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Avoid AndroidX Startup tracing on emulator ROMs with an incomplete android.os.Trace API.
+        // WorkManager is initialized explicitly because its Startup provider is removed in the manifest.
+        runCatching { WorkManager.getInstance(this) }
+            .getOrElse { WorkManager.initialize(this, Configuration.Builder().build()) }
 
         setContent {
             PingwinTheme {

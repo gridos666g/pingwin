@@ -35,6 +35,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Pingwin">
 
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            tools:node="remove" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
